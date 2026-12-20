@@ -19,7 +19,7 @@ if (lines.length && lines[lines.length - 1] === '') lines.pop();
 
 const out = new Array(lines.length);
 for (let i = 0; i < lines.length; i++) {
-  const s = lines[i].replace(/ /g, '').toUpperCase();
+  const s = lines[i].replace(/[ \t]/g, '').toUpperCase();
   const a = s.charCodeAt(0), b = s.charCodeAt(1);
   const ccOk = a >= 65 && a <= 90 && b >= 65 && b <= 90;
   const cc = ccOk ? s[0] + s[1] : 'XX';
@@ -48,5 +48,5 @@ for (let i = 0; i < lines.length; i++) {
 }
 
 const text = out.length ? out.join('\n') + '\n' : '';
-if (outPath) writeFileSync(outPath, text);
-else process.stdout.write(text);
+if (outPath) writeFileSync(outPath, text, 'utf8');
+else process.stdout.write(text, 'utf8');
